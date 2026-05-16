@@ -1,0 +1,1 @@
+CREATE POLICY "srs_update_own" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'srs-uploads' AND (auth.uid())::text = (storage.foldername(name))[1]) WITH CHECK (bucket_id = 'srs-uploads' AND (auth.uid())::text = (storage.foldername(name))[1]);
